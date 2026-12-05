@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1796493655|2114200';
+const CACHE_VERSION = '1796506929|2397095';
 /** @type {string} */
 const CACHE_PREFIX = 'Rush Mart 24/7-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
