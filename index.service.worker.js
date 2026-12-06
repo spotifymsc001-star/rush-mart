@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1796547297|3888841';
+const CACHE_VERSION = '1796548662|3614695';
 /** @type {string} */
 const CACHE_PREFIX = 'Rush Mart 24/7-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
@@ -34,9 +34,7 @@ self.addEventListener('activate', (event) => {
 	).then(function () {
 		// Enable navigation preload if available.
 		return ('navigationPreload' in self.registration) ? self.registration.navigationPreload.enable() : Promise.resolve();
-	}).then(function () {
-		return self.clients.claim();
-	}));
+	}).then(function () { return self.clients.claim(); }));
 });
 
 /**
@@ -74,7 +72,7 @@ async function fetchAndCache(event, cache, isCacheable) {
 	/** @type { Response } */
 	let response = await event.preloadResponse;
 	if (response == null) {
-		// Or, go over network bypassing stale HTTP cache.
+		// Or, go over network.
 		response = await self.fetch(event.request, { cache: 'reload' });
 	}
 
