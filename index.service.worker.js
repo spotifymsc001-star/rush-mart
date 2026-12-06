@@ -21,6 +21,7 @@ const CACHEABLE_FILES = ["index.wasm","index.pck"];
 const FULL_CACHE = CACHED_FILES.concat(CACHEABLE_FILES);
 
 self.addEventListener('install', (event) => {
+	self.skipWaiting();
 	event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(CACHED_FILES)));
 });
 
@@ -33,6 +34,8 @@ self.addEventListener('activate', (event) => {
 	).then(function () {
 		// Enable navigation preload if available.
 		return ('navigationPreload' in self.registration) ? self.registration.navigationPreload.enable() : Promise.resolve();
+	}).then(function () {
+		return self.clients.claim();
 	}));
 });
 
@@ -71,8 +74,8 @@ async function fetchAndCache(event, cache, isCacheable) {
 	/** @type { Response } */
 	let response = await event.preloadResponse;
 	if (response == null) {
-		// Or, go over network.
-		response = await self.fetch(event.request);
+		// Or, go over network bypassing stale HTTP cache.
+		response = await self.fetch(event.request, { cache: 'reload' });
 	}
 
 	if (ENSURE_CROSSORIGIN_ISOLATION_HEADERS) {
